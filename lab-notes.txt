@@ -1,0 +1,18 @@
+This is an IAM fundamentals configuration, not an AWS deployment.
+dme-dev-example is an illustrative bucket name, not a provisioned resource.
+The role trusts EC2. The instance profile contains the role. The EC2
+attachment line is illustrated in ec2-attachment.txt; no instance is launched.
+The permissions policy permits reading objects under that specific bucket.
+It does not grant PutObject, DeleteObject or ListBucket. Actual AWS access
+also depends on other applicable policies, resource policies and constraints.
+Use Terraform 1.11.x and the pinned AWS provider in a disposable directory.
+terraform init -backend=false downloads the provider; terraform validate
+checks configuration. terraform test uses only mock-backed plan assertions.
+Do not run terraform apply or deploy any AWS resources for this lesson.
+The mock test does not prove live AWS authorization. Discard the lab folder.
+References:
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/when-to-use-iam.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html
+https://developer.hashicorp.com/terraform/language/tests/mocking

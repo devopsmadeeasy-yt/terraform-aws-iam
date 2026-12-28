@@ -1,0 +1,3 @@
+# Inside an existing aws_instance resource:
+# iam_instance_profile = aws_iam_instance_profile.app.name
+# This lesson does not launch an EC2 instance.
